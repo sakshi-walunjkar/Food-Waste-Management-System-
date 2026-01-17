@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Food Management</a>
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Meal Planner</a></li>
+        <li><a href="#">Recipes</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  
+      <!-- Meal planner content goes here -->
+      <section class="meal-planner">
+        <div class="container">
+          <h2>Interactive Meal Planner</h2>
+          <form id="meal-form">
+            <div class="form-group">
+              <label for="meal-name">Meal Name:</label>
+              <input type="text" id="meal-name" required>
+            </div>
+            <div class="form-group">
+              <label for="meal-time">Meal Time:</label>
+              <select id="meal-time" required>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ingredients">Ingredients:</label>
+              <textarea id="ingredients" rows="4" required></textarea>
+            </div>
+            <button type="submit">Add Meal</button>
+          </form>
+          <div id="meal-list">
+            <!-- Display planned meals here -->
+          </div>
+        </div>
+      </section>
+    
+
+  
+</body>
+
+<script>
+    function toggleMenu() {
+  const mobileMenu = document.querySelector('.mobile-menu');
+  mobileMenu.classList.toggle('active');
+}
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('meal-form');
+  const mealList = document.getElementById('meal-list');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const mealName = document.getElementById('meal-name').value;
+    const mealTime = document.getElementById('meal-time').value;
+    const ingredients = document.getElementById('ingredients').value;
+
+    const mealItem = document.createElement('div');
+    mealItem.classList.add('meal-item');
+    mealItem.innerHTML = `
+      <h3>${mealName}</h3>
+      <p><strong>Time:</strong> ${mealTime}</p>
+      <p><strong>Ingredients:</strong> ${ingredients}</p>
+    `;
+
+    mealList.appendChild(mealItem);
+
+    form.reset();
+  });
+});
+</script>
+
+</html>

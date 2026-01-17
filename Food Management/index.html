@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Waste Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Food Management</a>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="index5.html">Avalibility</a></li>
+        <li><a href="index3.html">Order</a></li>
+        <li><a href="index4.html">Contact</a></li>
+      </ul>
+      <div class="burger-menu" onclick="toggleMenu()">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+
+  </nav>
+  <section class="food-waste-section">
+    <div class="container">
+      <h2>PROBLEMS<br>Which needs attention >>></h2>
+      <div class="stats">
+        <div class="stat-item">
+          <h3>Amount of Food Wasted</h3>
+          <p>1.3 billion tonnes per year globally</p>
+        </div>
+        <div class="stat-item">
+          <h3>Environmental Impact</h3>
+          <p>25% of fresh water used to produce wasted food</p>
+        </div>
+        <div class="stat-item">
+          <h3>Economic Cost</h3>
+          <p>$1 trillion wasted annually</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tips-section">
+    <div class="container">
+      <div class="row">
+        <div class="image-container">
+          <img src="Food Management/food_waste.jpg" alt="food waste" class="image">
+          <h2 class="image-heading">Tips & Strategies</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <h3>Meal Planning</h3>
+            <p>Plan your meals ahead to avoid overbuying groceries.</p>
+          </div>
+          <div class="tip-item">
+            <h3>Proper Storage</h3>
+            <p>Store perishable items correctly to prolong their freshness.</p>
+          </div>
+          <div class="tip-item">
+            <h3>Use Leftovers</h3>
+            <p>Get creative with leftover ingredients to minimize waste.</p>
+          </div>
+          <div class="tip-item">
+            <h3>Compost</h3>
+            <p>Compost food scraps instead of throwing them away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="education-section">
+    <div class="container">
+      <h2>Educational Content</h2>
+      <div class="education-content">
+        <div class="edu-item">
+          <h3>Food Lifecycle</h3>
+          <p>Learn about the journey of food from production to consumption and ways to reduce waste at each stage.</p>
+        </div>
+        <div class="edu-item">
+          <h3>Meal Planning Tips</h3>
+          <p>Discover strategies for effective meal planning to minimize overbuying and food spoilage.</p>
+        </div>
+        <div class="edu-item">
+          <h3>Storage Techniques</h3>
+          <p>Explore proper storage methods for different food items to maintain freshness and reduce waste.</p>
+        </div>
+        <div class="edu-item">
+          <h3>Community Initiatives</h3>
+          <p>Get involved in local initiatives and partnerships focused on food waste reduction and sustainability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+<script>
+  function toggleMenu() {
+    const mobileMenu = document.querySelector('.mobile-menu');
+    mobileMenu.classList.toggle('active');
+  }
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tipItems = document.querySelectorAll('.tip-item');
+
+    tipItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  });
+  function toggleMenu() {
+  const mobileMenu = document.querySelector('.mobile-menu');
+  mobileMenu.classList.toggle('active');
+}
+</script>
+</html>

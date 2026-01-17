@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:white;
+            background-image: url('https://www.chennaispice.com/wp-content/uploads/2021/04/Untitled-design-15.jpg'); /* Replace with your image path */
+            background-size: cover; /* Ensures the image covers the entire background */
+            background-position: center; /* Center the background image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+            
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            color:black;
+        }
+        table {
+            width: 40%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+            text-align: centre;
+        }
+        th {
+            background-color:white;
+            color:black;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        tr:nth-child(even) {
+            background-color:white;
+        }
+        tr:hover {
+            background-color:#f2f2f2;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        a:hover {
+            color: #0056b3;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        /* Style for console log highlight */
+        .console-highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mess Details</h1>
+    
+    <input type="text" id="filterInput" onkeyup="filterTable()" placeholder="Search by address...">
+    <table id="messTable">
+      
+        <thead>
+            <tr>
+                <th onclick="sortTable(0)">Mess Name </th>
+                <th>Address</th>
+                <th>Email</th>
+                <th>Phone</th>  
+                <th>Actions</th>  
+            </tr>
+        </thead>
+        <tbody>
+           <tr>
+                <td>annapuranna Mess</td>
+                <td>Malegoan</td>
+                <td>annapuranna@123.com</td>
+                <td>1234567890</td>
+                <td><a href="index3.html">View Menu</a></td>               
+            </tr>
+            <tr>
+                <td>Shree Mess</td>
+                <td>Jamkhed</td>
+                <td>shree@123.com</td>
+                <td>1234567890</td>
+                <td><a href="index3.html">View Menu</a></td>               
+            </tr>
+            <tr>
+                <td>Chetna Mess</td>
+                <td>Sangola</td>
+                <td>chetna@123.com</td>
+                <td>1234567890</td>
+                <td><a href="index3.html">View Menu</a></td>                 
+            </tr>
+             <tr>
+                <td>Padmavti Mess</td>
+                <td>Baramti</td>
+                <td>Padmavti@123.com</td>
+                <td>1234567890</td>
+                <td><a href="index3.html">View Menu</a></td>               
+            </tr>
+             <tr>
+                <td>Shiv Mess</td>
+                <td>Sharadanagar</td>
+                <td>Shiv @123.com</td>
+                <td>1234567890</td>
+                <td><a href="index3.html">View Menu</a></td>               
+            </tr>
+
+            <!-- Add more rows for additional mess details -->
+        </tbody>
+    </table>
+
+    <script>
+        function sortTable(n) {
+            console.log('%cSorting table...', 'background-color: yellow; font-weight: bold;');
+            var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
+            table = document.getElementById("messTable");
+            switching = true;
+            // Set the sorting direction to ascending:
+            dir = "asc";
+            /* Make a loop that will continue until
+            no switching has been done: */
+            while (switching) {
+                // Start by saying: no switching is done:
+                switching = false;
+                rows = table.rows;
+                /* Loop through all table rows (except the
+                first, which contains table headers): */
+                for (i = 1; i < (rows.length - 1); i++) {
+                    // Start by saying there should be no switching:
+                    shouldSwitch = false;
+                    /* Get the two elements you want to compare,
+                    one from current row and one from the next: */
+                    x = rows[i].getElementsByTagName("TD")[n];
+                    y = rows[i + 1].getElementsByTagName("TD")[n];
+                    /* Check if the two rows should switch place,
+                    based on the direction, asc or desc: */
+                    if (dir == "asc") {
+                        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                            // If so, mark as a switch and break the loop:
+                            shouldSwitch= true;
+                            break;
+                        }
+                    } else if (dir == "desc") {
+                        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
+                            // If so, mark as a switch and break the loop:
+                            shouldSwitch= true;
+                            break;
+                        }
+                    }
+                }
+                if (shouldSwitch) {
+                    /* If a switch has been marked, make the switch
+                    and mark that a switch has been done: */
+                    rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                    switching = true;
+                    // Each time a switch is done, increase this count by 1:
+                    switchcount ++;
+                } else {
+                    /* If no switching has been done AND the direction is "asc",
+                    set the direction to "desc" and run the while loop again. */
+                    if (switchcount == 0 && dir == "asc") {
+                        dir = "desc";
+                        switching = true;
+                    }
+                }
+            }
+            console.log('%cTable sorted successfully!', 'background-color: lightgreen; font-weight: bold;');
+        }
+
+        function filterTable() {
+            console.log('%cFiltering table...', 'background-color: yellow; font-weight: bold;');
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("filterInput");
+            filter = input.value.toUpperCase();
+            table = document.getElementById("messTable");
+            tr = table.getElementsByTagName("tr");
+            for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[1]; // index 1 for address column
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }       
+            }
+            console.log('%cTable filtered successfully!', 'background-color: lightgreen; font-weight: bold;');
+        }
+    </script>
+</body>
+</html>
