@@ -17,6 +17,7 @@ This project focuses on promoting sustainability within hostel environments by l
 - Frontend: HTML, CSS, JavaScript  
 - Backend: PHP, Node.js
 - Database: MySQL
+- webserver: xampp server
 - Version Control: Git and GitHub  
 
 ## 🎯 Objective
